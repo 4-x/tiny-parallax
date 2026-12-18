@@ -1,9 +1,36 @@
 # Tiny Parallax
-An ultra-lightweight parallax library powered by CSS variables
 
-Read more [here](https://gist.github.com/4-x/e0b31777ca0387f9a6c47d2c5d60b6bb)
+An ultra-lightweight parallax library powered by CSS variables. About 1 KB of JavaScript, no dependencies.
 
-## How to use it
-Include `tiny-parallax.css` and `tiny-parallax.js` in your page.
+**[Demo](https://4-x.github.io/tiny-parallax/)**
 
-Add classes to elements in the following format `par-<direction>-<speed>`. Where direction is the direction that the element should move when you scroll and speed is an integer between 0 and 20. So the class name should look something like this `par-up-02`.
+The script does one thing: it writes the scroll position to a CSS variable, `--scroll`, on the root element. The stylesheet does the rest with `calc()` and `transform`. I first wrote this up in 2017 in [Building Dynamic Layouts With CSS Variables](https://gist.github.com/4-x/e0b31777ca0387f9a6c47d2c5d60b6bb).
+
+## Usage
+
+Include the stylesheet and the script:
+
+```html
+<link rel="stylesheet" href="tiny-parallax.css">
+<script src="tiny-parallax.js" defer></script>
+```
+
+Then add a class in the form `par-<direction>-<speed>` to any element:
+
+```html
+<div class="par-up-06">Moves up at 0.6× scroll speed</div>
+<div class="par-left-12">Moves left at 1.2× scroll speed</div>
+```
+
+- **direction:** `up`, `down`, `left` or `right`
+- **speed:** two digits from `00` to `20`, read as 0 to 2.0× the scroll distance
+
+Elements that start below the fold are offset so they sit in their normal position when they first scroll into view.
+
+## Accessibility
+
+Motion is turned off for anyone whose system is set to reduce motion (`prefers-reduced-motion: reduce`).
+
+## License
+
+[MIT](LICENSE)

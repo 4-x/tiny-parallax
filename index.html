@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Parallax demo</title>
+  <link rel="stylesheet" href="tiny-parallax.css">
+  <style>
+    body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #111; background: #f4f1ea; overflow-x: hidden; }
+    header, section, footer { min-height: 100vh; display: grid; place-items: center; position: relative; padding: 2rem; box-sizing: border-box; }
+    h1 { font-size: clamp(2.5rem, 8vw, 6rem); margin: 0; letter-spacing: -0.03em; }
+    p { max-width: 34rem; }
+    code { background: #fff; padding: 0.1em 0.35em; border-radius: 4px; }
+    .shape { position: absolute; border-radius: 50%; pointer-events: none; }
+    .a { width: 12rem; height: 12rem; background: #e4572e; left: 8%; top: 20%; }
+    .b { width: 6rem; height: 6rem; background: #29335c; right: 12%; top: 30%; }
+    .c { width: 9rem; height: 9rem; background: #f3a712; left: 55%; bottom: 10%; }
+    .card { background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: relative; z-index: 1; }
+    a { color: #29335c; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shape a par-up-06" aria-hidden="true"></div>
+    <div class="shape b par-down-03" aria-hidden="true"></div>
+    <div class="card">
+      <h1>Tiny Parallax</h1>
+      <p>Parallax with one CSS variable and a few lines of JavaScript. Scroll down.</p>
+    </div>
+  </header>
+  <section>
+    <div class="shape c par-left-04" aria-hidden="true"></div>
+    <div class="shape a par-right-02" aria-hidden="true" style="top:60%;left:auto;right:5%;width:5rem;height:5rem"></div>
+    <div class="card">
+      <p>Each shape has a class like <code>par-up-06</code>: a direction and a speed from 00 to 20.</p>
+      <p>The script only sets <code>--scroll</code> on the root element. The stylesheet does the math.</p>
+    </div>
+  </section>
+  <footer>
+    <div class="shape b par-up-10" aria-hidden="true" style="left:15%;top:40%"></div>
+    <div class="card">
+      <p>Motion turns off when your system asks for reduced motion.</p>
+      <p><a href="https://github.com/4-x/tiny-parallax">Source on GitHub</a></p>
+    </div>
+  </footer>
+  <script src="tiny-parallax.js"></script>
+</body>
+</html>

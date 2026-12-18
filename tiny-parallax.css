@@ -3,8 +3,6 @@ html {
   --scroll: 0;
   --v-direction: 0;
   --h-direction: 0;
-  --v-offset: 0;
-  --h-offset: 0;
   --v-speed: 0;
   --h-speed: 0;
   --top-position: 0px;
@@ -13,9 +11,6 @@ html {
 [class*="par-"] {
   --h-velocity: calc(var(--h-speed) * var(--h-direction));
   --v-velocity: calc(var(--v-speed) * var(--v-direction));
-  --h-offset: calc(var(--top-position) * var(--v-speed));
-  --v-offset: calc(var(--top-position) * var(--v-speed));
-
   transform: translate3d(calc(calc(var(--scroll) - var(--top-position)) * var(--h-velocity)), calc(calc(var(--scroll) - var(--top-position)) * var(--v-velocity)),0);
 
 }
@@ -138,3 +133,9 @@ html {
   }[class*="par"][class*="up-20"],[class*="par"][class*="down-20"] {
       --v-speed: 2;
   }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="par-"] {
+    transform: none;
+  }
+}
