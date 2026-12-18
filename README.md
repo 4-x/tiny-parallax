@@ -1,5 +1,7 @@
 # Tiny Parallax
 
+> **Archived.** Browsers now do this natively with [CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) (`animation-timeline: scroll()` and `view()`), which run off the main thread and need no JavaScript. Use those instead. This repository stays up as a record of the 2017 approach.
+
 An ultra-lightweight parallax library powered by CSS variables. About 1 KB of JavaScript, no dependencies.
 
 **[Demo](https://4-x.github.io/tiny-parallax/)**
